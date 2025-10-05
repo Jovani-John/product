@@ -1,9 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { authService } from '@/lib/api/auth';
 import ProductHeader from '@/components/product/ProductHeader';
 import Breadcrumb from '@/components/product/Breadcrumb';
 import ImageGallery from '@/components/product/ImageGallery';
@@ -14,29 +12,7 @@ import ProductFooter from '@/components/product/ProductFooter';
 
 export default function ProductPage() {
   const params = useParams();
-  const router = useRouter();
   const productId = params.id as string;
-  const [loading, setLoading] = useState(true);
-  const [user, setUser] = useState<any>(null);
-
-  useEffect(() => {
-    const token = authService.getToken();
-    if (!token) {
-      router.push('/login');
-      return;
-    }
-    const userData = authService.getUser();
-    setUser(userData);
-    setLoading(false);
-  }, [router]);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-white">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
-      </div>
-    );
-  }
 
   const product = {
     id: productId,
@@ -44,7 +20,7 @@ export default function ProductPage() {
     price: 300.0,
     originalPrice: 350.0,
     description:
-      'Lorem Ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.',
+      'Lorem Ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     images: [
       'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800',
       'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=800',
@@ -74,7 +50,7 @@ export default function ProductPage() {
       userName: 'Alex Doe',
       rating: 4,
       comment:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
       date: '4 months ago',
     },
     {
@@ -82,23 +58,7 @@ export default function ProductPage() {
       userName: 'Alex Doe',
       rating: 5,
       comment:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
-      date: '4 months ago',
-    },
-    {
-      id: 3,
-      userName: 'Alex Doe',
-      rating: 4,
-      comment:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
-      date: '4 months ago',
-    },
-    {
-      id: 4,
-      userName: 'Alex Doe',
-      rating: 4,
-      comment:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
       date: '4 months ago',
     },
   ];
@@ -127,30 +87,6 @@ export default function ProductPage() {
       rating: 4.6,
       reviews: 200,
       image: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=400',
-    },
-    {
-      id: 3,
-      name: 'J.VER Women Dress White Solid Long Sleeve Strap Wrinkle-Free With Blue',
-      price: 299,
-      rating: 4.9,
-      reviews: 450,
-      image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400',
-    },
-    {
-      id: 4,
-      name: 'J.VER Women Dress White Solid Long Sleeve Strap Wrinkle-Free With Blue',
-      price: 179,
-      rating: 4.7,
-      reviews: 280,
-      image: 'https://images.unsplash.com/photo-1603252109303-2751441dd157?w=400',
-    },
-    {
-      id: 5,
-      name: 'J.VER Women Dress White Solid Long Sleeve Strap Wrinkle-Free With Blue',
-      price: 329,
-      rating: 4.8,
-      reviews: 520,
-      image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400',
     },
   ];
 
