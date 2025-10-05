@@ -1,17 +1,3 @@
-# Skip E-Commerce - Frontend Assessment
-
-A modern e-commerce application built with Next.js 15, TypeScript, Tailwind CSS, and Framer Motion.
-
-## 🚀 Features
-
-### Authentication System
-- ✅ User Registration with validation
-- ✅ User Login
-- ✅ Email Verification (Code: `123456`)
-- ✅ Token-based authentication
-- ✅ Protected routes with middleware
-- ✅ Automatic token management in localStorage
-
 
 ## 🛠️ Tech Stack
 
@@ -55,17 +41,17 @@ NEXT_PUBLIC_API_BASE_URL=https://tinytales.trendline.marketing/api
 ```
 skip-ecommerce/
 ├── app/
-│   ├── (auth)/
-│   │   ├── register/        # Registration page
-│   │   ├── login/           # Login page
-│   │   └── verify/          # Email verification page
-│   ├── dashboard/           # Protected dashboard
+│   ├── 
+│   │   
+│   │  
+│   │            
+│   ├
 │   ├── product/[id]/        # Product details page
 │   ├── layout.tsx
 │   ├── page.tsx
 │   └── globals.css
 ├── components/
-│   ├── auth/                # Auth-related components
+│   ├
 │   ├── product/             # Product-related components
 │   │   ├── ProductHeader.tsx
 │   │   ├── ImageGallery.tsx
@@ -76,13 +62,8 @@ skip-ecommerce/
 │   └── ui/                  # Reusable UI components
 │       ├── Button.tsx
 │       └── Input.tsx
-├── lib/
-│   ├── api/
-│   │   ├── client.ts        # Axios configuration
-│   │   └── auth.ts          # Authentication service
-│   └── utils.ts             # Utility functions
-├── hooks/
-│   └── useAuth.ts           # Custom auth hook
+├──
+├
 ├── types/
 │   └── index.ts             # TypeScript type definitions
 └── middleware.ts            # Route protection middleware
@@ -95,15 +76,6 @@ skip-ecommerce/
 https://tinytales.trendline.marketing/api
 ```
 
-### Available Endpoints
-
-#### Authentication
-- `POST /auth/register` - Register new user
-- `POST /auth/login` - User login
-- `POST /auth/verify-email` - Verify email with code
-- `POST /auth/verify-email/resend-code` - Resend verification code
-- `GET /auth/user-data` - Get authenticated user data
-- `POST /auth/logout` - Logout user
 
 ### Testing Credentials
 
@@ -111,27 +83,6 @@ https://tinytales.trendline.marketing/api
 - Verification Code: `123456`
 
 
-
-## 📱 Pages Overview
-
-### 1. Registration Page (`/register`)
-- Full name, email, phone, password fields
-- Country code selection
-- Real-time validation
-- API integration with error handling
-
-### 2. Login Page (`/login`)
-- Email and password authentication
-- Remember me functionality
-- Redirect to verify if email not verified
-- Token storage in localStorage
-
-### 3. Verify Account Page (`/verify`)
-- 6-digit code input
-- Auto-focus on input fields
-- Paste support for verification code
-- Resend code functionality
-- Test code: `123456`
 
 
 ### 5. Product Details Page (`/product/[id]`)
